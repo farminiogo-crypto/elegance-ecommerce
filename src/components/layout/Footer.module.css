@@ -1,0 +1,23 @@
+.footer {
+  background: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border-light);
+  padding: var(--space-12) var(--space-8);
+  text-align: center;
+}
+
+.footer p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .footer p {
+    font-size: var(--text-xs);
+  }
+}

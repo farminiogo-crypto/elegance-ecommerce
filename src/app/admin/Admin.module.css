@@ -1,0 +1,412 @@
+/* Admin Dashboard Styles */
+
+/* PIN Protection Screen */
+.pinSection {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+}
+
+.pinCard {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-10);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+}
+
+.pinCard h1 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-primary);
+}
+
+.pinCard p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-6);
+}
+
+.pinForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.pinInput {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    background: var(--color-input-bg);
+    color: var(--color-text-primary);
+    text-align: center;
+    letter-spacing: 0.5em;
+}
+
+.pinInput:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.pinButton {
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pinButton:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+}
+
+.pinError {
+    color: #dc2626;
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
+/* Main Admin Dashboard */
+.adminSection {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--space-6);
+}
+
+.breadcrumbs {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.breadcrumbs a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.breadcrumbs a:hover {
+    color: var(--color-accent);
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-8);
+}
+
+/* Success Toast */
+.successToast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #10b981;
+    color: white;
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xl);
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Dashboard Grid */
+.dashboardGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+}
+
+@media (max-width: 1024px) {
+    .dashboardGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card Style */
+.card {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-md);
+}
+
+.card h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-6);
+    color: var(--color-text-primary);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--space-3);
+}
+
+/* Product Form */
+.productForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.formGroup label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    background: var(--color-input-bg);
+    color: var(--color-text-primary);
+    font-family: inherit;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.formGroup textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+@media (max-width: 640px) {
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+}
+
+.helpText {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+/* Checkbox Grid */
+.checkboxGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-3);
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+    cursor: pointer;
+}
+
+.checkboxLabel input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Form Actions */
+.formActions {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.saveButton,
+.cancelButton {
+    padding: var(--space-3) var(--space-6);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.saveButton {
+    background: var(--color-accent);
+    color: white;
+    flex: 1;
+}
+
+.saveButton:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+}
+
+.cancelButton {
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+}
+
+.cancelButton:hover {
+    background: var(--color-hover);
+    color: var(--color-text-primary);
+}
+
+/* Products Table */
+.productsSection {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.emptyState {
+    text-align: center;
+    color: var(--color-text-secondary);
+    padding: var(--space-10);
+    font-size: var(--text-base);
+}
+
+.productsTable {
+    overflow-x: auto;
+}
+
+.productsTable table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.productsTable thead {
+    background: var(--color-hover);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.productsTable th {
+    padding: var(--space-3);
+    text-align: left;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.productsTable td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+}
+
+.productsTable tr:hover {
+    background: var(--color-hover);
+}
+
+.productName {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.customBadge {
+    background: var(--color-accent);
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.actionButtons {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.editButton,
+.deleteButton {
+    padding: 4px 12px;
+    font-size: var(--text-xs);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.editButton {
+    background: #3b82f6;
+    color: white;
+}
+
+.editButton:hover {
+    background: #2563eb;
+}
+
+.deleteButton {
+    background: #ef4444;
+    color: white;
+}
+
+.deleteButton:hover {
+    background: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .adminSection {
+        padding: var(--space-4);
+    }
+
+    .card {
+        padding: var(--space-4);
+    }
+
+    .card h2 {
+        font-size: var(--text-lg);
+    }
+
+    .productsTable {
+        font-size: var(--text-xs);
+    }
+
+    .productsTable th,
+    .productsTable td {
+        padding: var(--space-2);
+    }
+
+    .actionButtons {
+        flex-direction: column;
+    }
+}

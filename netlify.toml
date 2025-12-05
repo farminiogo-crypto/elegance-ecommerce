@@ -1,0 +1,33 @@
+# ÉLÉGANCE E-Commerce - Netlify Configuration
+# Using official @netlify/plugin-nextjs for SSR support
+
+[build]
+  command = "npm run build"
+  # Do NOT set publish directory - the Netlify Next.js plugin handles this automatically
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Prisma needs this for serverless environments
+  PRISMA_GENERATE_SKIP_AUTOINSTALL = "true"
+
+# Next.js Runtime (SSR) via official plugin
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Headers for security and caching
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

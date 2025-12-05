@@ -1,0 +1,127 @@
+/* ============================================
+   Hero Section with Background Image
+   ============================================ */
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    background-image: url('/images/hero/hero-main-01.jpg');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: stretch;
+}
+
+.heroOverlay {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right,
+            rgba(10, 9, 7, 0.85),
+            rgba(10, 9, 7, 0.60),
+            rgba(10, 9, 7, 0.20));
+    display: flex;
+    align-items: center;
+}
+
+.heroContent {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-16) var(--space-8);
+    color: #ffffff;
+}
+
+.heroTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-5xl);
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    margin: 0 0 var(--space-6) 0;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.heroSubtitle {
+    font-size: var(--text-xl);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 0 var(--space-10) 0;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 300;
+}
+
+/* Dark mode adjustments - keep overlay visibility */
+:root[data-theme='dark'] .heroOverlay {
+    background: linear-gradient(to right,
+            rgba(0, 0, 0, 0.88),
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.25));
+}
+
+/* ============================================
+   Featured Section
+   ============================================ */
+
+.featuredSection {
+    padding: var(--space-16) 0;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 65vh;
+        background-position: center center;
+    }
+
+    .heroOverlay {
+        background: linear-gradient(to bottom,
+                rgba(10, 9, 7, 0.88),
+                rgba(10, 9, 7, 0.75));
+    }
+
+    .heroContent {
+        padding: var(--space-12) var(--space-6);
+        text-align: center;
+    }
+
+    .heroTitle {
+        font-size: var(--text-4xl);
+        letter-spacing: 0.25em;
+    }
+
+    .heroSubtitle {
+        font-size: var(--text-lg);
+        max-width: 100%;
+    }
+
+    :root[data-theme='dark'] .heroOverlay {
+        background: linear-gradient(to bottom,
+                rgba(0, 0, 0, 0.90),
+                rgba(0, 0, 0, 0.78));
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 60vh;
+    }
+
+    .heroTitle {
+        font-size: var(--text-3xl);
+        letter-spacing: 0.2em;
+    }
+
+    .heroSubtitle {
+        font-size: var(--text-base);
+    }
+
+    .heroContent {
+        padding: var(--space-10) var(--space-4);
+    }
+}

@@ -1,0 +1,41 @@
+productId,gender,mainCategory,imageFileName,suggestedSourceUrl,altText
+men-shirt-01,men,shirt,men-shirt-01.jpg,https://unsplash.com/photos/man-in-white-dress-shirt-wdTKLJ_LmL8,Man in a crisp white dress shirt against a neutral background
+men-shirt-02,men,shirt,men-shirt-02.jpg,https://unsplash.com/photos/man-in-white-dress-shirt-wdTKLJ_LmL8,Man in a crisp white dress shirt against a neutral background
+men-shirt-03,men,shirt,men-shirt-03.jpg,https://unsplash.com/photos/man-in-white-dress-shirt-wdTKLJ_LmL8,Man in a crisp white dress shirt against a neutral background
+men-shirt-04,men,shirt,men-shirt-04.jpg,https://unsplash.com/photos/man-in-white-dress-shirt-wdTKLJ_LmL8,Man in a crisp white dress shirt against a neutral background
+men-shirt-05,men,shirt,men-shirt-05.jpg,https://unsplash.com/photos/man-in-white-dress-shirt-wdTKLJ_LmL8,Man in a crisp white dress shirt against a neutral background
+men-trousers-06,men,trousers,men-trousers-06.jpg,https://unsplash.com/photos/a-pair-of-dark-blue-jeans-on-a-white-background-wNP79A-_bRY,Dark blue trousers on a clean white background
+men-trousers-07,men,trousers,men-trousers-07.jpg,https://unsplash.com/photos/a-pair-of-dark-blue-jeans-on-a-white-background-wNP79A-_bRY,Dark blue trousers on a clean white background
+men-trousers-08,men,trousers,men-trousers-08.jpg,https://unsplash.com/photos/a-pair-of-dark-blue-jeans-on-a-white-background-wNP79A-_bRY,Dark blue trousers on a clean white background
+men-trousers-09,men,trousers,men-trousers-09.jpg,https://unsplash.com/photos/a-pair-of-dark-blue-jeans-on-a-white-background-wNP79A-_bRY,Dark blue trousers on a clean white background
+men-jeans-10,men,jeans,men-jeans-10.jpg,https://unsplash.com/photos/a-pair-of-dark-blue-jeans-on-a-white-background-wNP79A-_bRY,Dark blue jeans on a clean white background
+men-jeans-11,men,jeans,men-jeans-11.jpg,https://unsplash.com/photos/a-pair-of-dark-blue-jeans-on-a-white-background-wNP79A-_bRY,Dark blue jeans on a clean white background
+men-blazer-12,men,blazer,men-blazer-12.jpg,https://unsplash.com/photos/grayscale-photo-of-man-wearing-blazer-Kt8eGw8_S8Y,Man wearing a tailored blazer in grayscale photography
+men-blazer-13,men,blazer,men-blazer-13.jpg,https://unsplash.com/photos/grayscale-photo-of-man-wearing-blazer-Kt8eGw8_S8Y,Man wearing a tailored blazer in grayscale photography
+men-blazer-14,men,blazer,men-blazer-14.jpg,https://unsplash.com/photos/grayscale-photo-of-man-wearing-blazer-Kt8eGw8_S8Y,Man wearing a tailored blazer in grayscale photography
+men-knitwear-15,men,knitwear,men-knitwear-15.jpg,https://unsplash.com/photos/a-man-wearing-a-grey-sweater-5v2Wlq2EGFs,Man wearing a grey sweater in a minimalist setting
+men-knitwear-16,men,knitwear,men-knitwear-16.jpg,https://unsplash.com/photos/a-man-wearing-a-grey-sweater-5v2Wlq2EGFs,Man wearing a grey sweater in a minimalist setting
+men-knitwear-17,men,knitwear,men-knitwear-17.jpg,https://unsplash.com/photos/a-man-wearing-a-grey-sweater-5v2Wlq2EGFs,Man wearing a grey sweater in a minimalist setting
+men-outerwear-18,men,outerwear,men-outerwear-18.jpg,https://unsplash.com/photos/a-man-in-a-trench-coat-standing-on-a-sidewalk-lk0_11ldqZA,Man in a trench coat standing on a sidewalk with urban backdrop
+men-outerwear-19,men,outerwear,men-outerwear-19.jpg,https://unsplash.com/photos/a-man-in-a-trench-coat-standing-on-a-sidewalk-lk0_11ldqZA,Man in a trench coat standing on a sidewalk with urban backdrop
+men-outerwear-20,men,outerwear,men-outerwear-20.jpg,https://unsplash.com/photos/a-man-in-a-trench-coat-standing-on-a-sidewalk-lk0_11ldqZA,Man in a trench coat standing on a sidewalk with urban backdrop
+women-dress-01,women,dress,women-dress-01.jpg,https://unsplash.com/photos/woman-in-black-dress-sits-in-a-studio-dNVdyxCB2lU,Woman wearing an elegant black dress in a studio setting
+women-dress-02,women,dress,women-dress-02.jpg,https://unsplash.com/photos/woman-in-black-dress-sits-in-a-studio-dNVdyxCB2lU,Woman wearing an elegant black dress in a studio setting
+women-dress-03,women,dress,women-dress-03.jpg,https://unsplash.com/photos/woman-in-black-dress-sits-in-a-studio-dNVdyxCB2lU,Woman wearing an elegant black dress in a studio setting
+women-dress-04,women,dress,women-dress-04.jpg,https://unsplash.com/photos/woman-in-black-dress-sits-in-a-studio-dNVdyxCB2lU,Woman wearing an elegant black dress in a studio setting
+women-blouse-05,women,blouse,women-blouse-05.jpg,https://unsplash.com/photos/a-woman-in-a-white-blouse-is-looking-out-a-window-jvVlyRAN5tk,Woman in a white blouse looking out of a window in soft natural light
+women-blouse-06,women,blouse,women-blouse-06.jpg,https://unsplash.com/photos/a-woman-in-a-white-blouse-is-looking-out-a-window-jvVlyRAN5tk,Woman in a white blouse looking out of a window in soft natural light
+women-blouse-07,women,blouse,women-blouse-07.jpg,https://unsplash.com/photos/a-woman-in-a-white-blouse-is-looking-out-a-window-jvVlyRAN5tk,Woman in a white blouse looking out of a window in soft natural light
+women-trousers-08,women,trousers,women-trousers-08.jpg,https://unsplash.com/photos/a-woman-wearing-a-white-blouse-and-black-pants-ggsiF_oex9I,Woman wearing a white blouse and black tailored pants
+women-trousers-09,women,trousers,women-trousers-09.jpg,https://unsplash.com/photos/a-woman-wearing-a-white-blouse-and-black-pants-ggsiF_oex9I,Woman wearing a white blouse and black tailored pants
+women-trousers-10,women,trousers,women-trousers-10.jpg,https://unsplash.com/photos/a-woman-wearing-a-white-blouse-and-black-pants-ggsiF_oex9I,Woman wearing a white blouse and black tailored pants
+women-skirt-11,women,skirt,women-skirt-11.jpg,https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-and-black-skirt-SqqLCPls4FU,Woman in a white long sleeve shirt and black skirt
+women-skirt-12,women,skirt,women-skirt-12.jpg,https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-and-black-skirt-SqqLCPls4FU,Woman in a white long sleeve shirt and black skirt
+women-blazer-13,women,blazer,women-blazer-13.jpg,https://unsplash.com/photos/woman-wearing-blazer-holding-vogue-magazine-JGYL6LmIq3Q,Woman wearing a blazer holding Vogue magazine
+women-blazer-14,women,blazer,women-blazer-14.jpg,https://unsplash.com/photos/woman-wearing-blazer-holding-vogue-magazine-JGYL6LmIq3Q,Woman wearing a blazer holding Vogue magazine
+women-knitwear-15,women,knitwear,women-knitwear-15.jpg,https://unsplash.com/photos/grayscale-photo-of-woman-in-knit-sweater-fGrU26jNdh4,Woman in a knit sweater in grayscale photography
+women-knitwear-16,women,knitwear,women-knitwear-16.jpg,https://unsplash.com/photos/grayscale-photo-of-woman-in-knit-sweater-fGrU26jNdh4,Woman in a knit sweater in grayscale photography
+women-knitwear-17,women,knitwear,women-knitwear-17.jpg,https://unsplash.com/photos/grayscale-photo-of-woman-in-knit-sweater-fGrU26jNdh4,Woman in a knit sweater in grayscale photography
+women-outerwear-18,women,outerwear,women-outerwear-18.jpg,https://unsplash.com/photos/woman-in-beige-coat-standing-near-glass-wall--l5MmVz00UE,Woman in a beige coat standing near glass wall
+women-outerwear-19,women,outerwear,women-outerwear-19.jpg,https://unsplash.com/photos/woman-in-beige-coat-standing-near-glass-wall--l5MmVz00UE,Woman in a beige coat standing near glass wall
+women-outerwear-20,women,outerwear,women-outerwear-20.jpg,https://unsplash.com/photos/woman-in-beige-coat-standing-near-glass-wall--l5MmVz00UE,Woman in a beige coat standing near glass wall

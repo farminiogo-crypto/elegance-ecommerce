@@ -1,0 +1,249 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-8);
+  background: var(--color-background);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border-light);
+  transition: all var(--transition-base);
+}
+
+.logo {
+  font-family: var(--font-display);
+  letter-spacing: 0.3em;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--color-accent);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.nav a {
+  position: relative;
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-primary);
+  padding-bottom: var(--space-1);
+  transition: color var(--transition-fast);
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width var(--transition-base);
+}
+
+.nav a:hover {
+  color: var(--color-accent);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: var(--space-4);
+  padding-left: var(--space-6);
+  border-left: 1px solid var(--color-border);
+}
+
+.greeting {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.userArea {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.accountLink,
+.loginLink {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.accountLink:hover,
+.loginLink:hover {
+  color: var(--color-accent);
+}
+
+.logoutButton {
+  background: transparent;
+  border: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.logoutButton:hover {
+  color: var(--color-accent);
+}
+
+.logoutButton:focus {
+  outline: none;
+  text-decoration: underline;
+}
+
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.themeToggle:hover {
+  background: var(--color-surface-alt);
+  border-color: var(--color-border);
+}
+
+.themeToggle:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.iconLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  color: var(--color-text-primary);
+  transition: color var(--transition-fast);
+}
+
+.iconLink:hover {
+  color: var(--color-accent);
+}
+
+.iconLink::after {
+  display: none;
+}
+
+.cartIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .header {
+    padding: var(--space-4) var(--space-4);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    gap: var(--space-5);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari */
+  }
+
+  .userSection {
+    order: 2;
+    margin-left: auto;
+    gap: var(--space-4);
+  }
+
+  .userArea {
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    font-size: var(--text-base);
+    letter-spacing: 0.25em;
+  }
+
+  .nav a {
+    font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .logo {
+    font-size: 0.875rem;
+  }
+
+  .userSection {
+    width: 100%;
+    justify-content: space-between;
+    order: 2;
+  }
+
+  .nav {
+    order: 3;
+    gap: var(--space-4);
+  }
+}

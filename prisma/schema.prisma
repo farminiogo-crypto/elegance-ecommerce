@@ -1,0 +1,112 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Brand {
+  id             String       @id @default(uuid())
+  name           String
+  primaryColor   String?
+  secondaryColor String?
+  country        String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  collections    Collection[]
+  products       Product[]
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String
+  genderScope String    // 'men' | 'women' | 'unisex'
+  products    Product[]
+
+  @@unique([slug, genderScope])
+}
+
+model Collection {
+  id        String    @id @default(uuid())
+  name      String
+  slug      String    @unique
+  description String?
+  imageUrl    String?
+  season      String?
+  year      Int?
+  isActive  Boolean   @default(true)
+  brandId   String?
+  brand     Brand?    @relation(fields: [brandId], references: [id])
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id               String   @id // Keeping string ID for compatibility (e.g. "men-shirt-01")
+  name             String
+  slug             String   @unique // URL-friendly identifier
+  gender           String   // 'men' | 'women'
+  mainCategoryId   String
+  mainCategory     Category @relation(fields: [mainCategoryId], references: [id])
+  subCategory      String?
+  styleTags        String   // Stored as comma-separated string or JSON
+  recommendedFor   String   // Stored as comma-separated string or JSON (BodyShapes)
+  fit              String   // 'regular', 'slim', etc.
+  sizes            String   // Stored as comma-separated string or JSON
+  colors           String   // Stored as comma-separated string or JSON
+  price            Float
+  currency         String   @default("EGP")
+  imageUrl         String
+  shortDescription String?
+  longDescription  String?
+  
+  // AI Content Fields
+  descriptionEn    String?
+  descriptionAr    String?
+  seoTitle         String?
+  seoSlug          String?
+  aiNotes          String?
+
+  collectionId     String?
+  collection       Collection? @relation(fields: [collectionId], references: [id])
+  
+  brandId          String?
+  brand            Brand?      @relation(fields: [brandId], references: [id])
+
+  isActive         Boolean  @default(true)
+  isNew            Boolean  @default(false)
+  isBestSeller     Boolean  @default(false)
+  oneSize          Boolean  @default(false)
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  wishlistItems    WishlistItem[]
+}
+
+model WishlistItem {
+  id        String   @id @default(uuid())
+  userId    String   // Simple user identifier
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size      String?
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // Hashed? Or simple for now as requested
+  name      String?
+  role      String   @default("admin") // 'admin' | 'customer'
+  createdAt DateTime @default(now())
+}
