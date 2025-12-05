@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../lib/prisma';
-import type { Prisma } from '@prisma/client';
 
 export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
@@ -14,9 +13,9 @@ export async function GET(request: Request) {
     const styles = searchParams.get('styles')?.split(',');
     const bodyShapes = searchParams.get('bodyShapes')?.split(',');
 
- const where: any = {
-  isActive: true,
-};
+    const where: any = {
+        isActive: true,
+    };
 
     if (gender) {
         where.gender = gender;
@@ -36,29 +35,24 @@ export async function GET(request: Request) {
 
     if (search) {
         where.OR = [
-            { name: { contains: search } }, // Case-insensitive handled by DB usually, but SQLite is case-insensitive for ASCII
+            { name: { contains: search } },
             { shortDescription: { contains: search } },
         ];
     }
 
-    // Note: Filtering by JSON fields (styleTags, recommendedFor) in SQLite/Prisma is tricky.
-    // For now, we fetch and filter in memory if these params are present, OR use simple string contains if stored as string.
-    // Since we stored them as JSON string, we can use `contains`.
-
     if (styles && styles.length > 0) {
-        where.AND = styles.map(s => ({
+        where.AND = styles.map((s: string) => ({
             styleTags: { contains: s }
         }));
     }
 
     if (bodyShapes && bodyShapes.length > 0) {
-        // If where.AND is already array, push to it
-        const shapeFilters = bodyShapes.map(s => ({
+        const shapeFilters = bodyShapes.map((s: string) => ({
             recommendedFor: { contains: s }
         }));
 
         if (Array.isArray(where.AND)) {
-            (where.AND as any[]).push(...shapeFilters);
+            where.AND.push(...shapeFilters);
         } else {
             where.AND = shapeFilters;
         }
@@ -77,10 +71,10 @@ export async function GET(request: Request) {
         });
 
         // Parse JSON fields for frontend and flatten relations
-        const formattedProducts = products.map(p => ({
+        const formattedProducts = products.map((p: typeof products[number]) => ({
             ...p,
-            mainCategory: p.mainCategory.slug, // Return slug as string to match frontend type
-            collection: p.collection ? p.collection.name : undefined, // Return name as string
+            mainCategory: p.mainCategory.slug,
+            collection: p.collection ? p.collection.name : undefined,
             styleTags: JSON.parse(p.styleTags),
             recommendedFor: JSON.parse(p.recommendedFor),
             sizes: JSON.parse(p.sizes),
@@ -95,9 +89,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-    // Simple Admin Check (TODO: Middleware)
-    // For now, we assume this endpoint is protected or we check a header/cookie here if needed.
-
     try {
         const body = await request.json();
 
@@ -111,7 +102,6 @@ export async function POST(request: Request) {
 
         // If no ID provided, try to find by slug (passed as mainCategory)
         if (!categoryId && body.mainCategory) {
-            // Since slug is not unique anymore, we need to find a category that matches the slug AND is compatible with the product gender
             const productGender = body.gender || 'men';
 
             // Priority 1: Exact match for gender
@@ -136,7 +126,6 @@ export async function POST(request: Request) {
                 categoryId = cat.id;
             } else {
                 console.warn(`[products] Category slug not found or incompatible: ${body.mainCategory} for ${productGender}`);
-                // Don't return error yet, try auto-creation if name provided
             }
         }
 
@@ -145,7 +134,6 @@ export async function POST(request: Request) {
         // Smart Category Creation Logic
         if (!categoryId && categoryName && typeof categoryName === 'string' && categoryName.trim().length > 0) {
             const normalizedName = categoryName.trim();
-            // Generate slug: lowercase, replace spaces with -, remove unsafe chars
             const slug = `${normalizedName}-${body.gender || 'men'}`
                 .toLowerCase()
                 .replace(/\s+/g, '-')
@@ -153,12 +141,11 @@ export async function POST(request: Request) {
 
             console.log(`[products] Auto-detecting category: "${normalizedName}" (slug: ${slug})`);
 
-            // Try to find existing category
             const existingCategory = await prisma.category.findFirst({
                 where: {
                     OR: [
                         { slug: slug },
-                        { name: normalizedName } // Optional: match by name too
+                        { name: normalizedName }
                     ]
                 }
             });
@@ -167,13 +154,12 @@ export async function POST(request: Request) {
                 console.log("[products] Using existing category", existingCategory.id);
                 categoryId = existingCategory.id;
             } else {
-                // Create new category
                 try {
                     const newCategory = await prisma.category.create({
                         data: {
                             name: normalizedName,
                             slug: slug,
-                            genderScope: body.gender || 'men', // Default to product gender
+                            genderScope: body.gender || 'men',
                         }
                     });
                     console.log("[products] Auto-created new category", newCategory.id, normalizedName);
@@ -229,11 +215,6 @@ export async function POST(request: Request) {
         // Create Product
         const product = await prisma.product.create({
             data: {
-                // Schema says: id String @id. So we MUST provide ID if not default. 
-                // Actually, for new products, we should generate UUID if not provided.
-                // Let's update schema to @default(uuid()) for Product ID or handle it here.
-                // For compatibility with "men-shirt-01", we kept it string.
-                // So we generate one if missing.
                 id: body.id || `custom-${Date.now()}`,
                 name: body.name,
                 slug: finalSlug,
@@ -254,12 +235,10 @@ export async function POST(request: Request) {
                 isNew: body.isNew || false,
                 isActive: true,
                 oneSize: body.oneSize || false,
-
-                // AI Fields
                 descriptionEn: body.descriptionEn,
                 descriptionAr: body.descriptionAr,
                 seoTitle: body.seoTitle,
-                seoSlug: body.seoSlug, // We prefer our generated slug, but can store this if needed for SEO meta
+                seoSlug: body.seoSlug,
                 aiNotes: body.aiNotes,
             },
         });
