@@ -14,9 +14,9 @@ export async function GET(request: Request) {
     const styles = searchParams.get('styles')?.split(',');
     const bodyShapes = searchParams.get('bodyShapes')?.split(',');
 
-    const where: Prisma.ProductWhereInput = {
-        isActive: true,
-    };
+ const where: any = {
+  isActive: true,
+};
 
     if (gender) {
         where.gender = gender;
